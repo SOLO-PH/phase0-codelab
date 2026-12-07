@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://cdn.jsdelivr.net; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Code Lab — test</title>
+<style>
+  :root { --bg:#F5F7FA; --surface:#FFFFFF; --ink:#111827; --muted:#4B5563; --primary:#2954A3; --border:#D8DEE8; --err:#B42318; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 12px; color: var(--muted); }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+  #editor .cm-editor { min-height: 220px; font-size: 15px; }
+  #editor .cm-editor.cm-focused { outline: 2px solid var(--primary); }
+  .keys { display:flex; gap:6px; flex-wrap:wrap; padding:8px; border-top:1px solid var(--border); }
+  .keys button { min-width:44px; min-height:44px; font: 600 16px ui-monospace, monospace; background:var(--bg); color:var(--ink); border:1px solid var(--border); border-radius:8px; }
+  .bar { display:flex; gap:8px; align-items:center; margin:12px 0; flex-wrap:wrap; }
+  .bar button { min-height:44px; padding:0 18px; font:600 16px system-ui; border-radius:10px; cursor:pointer; }
+  #run { background:var(--primary); color:#fff; border:0; }
+  #run:disabled { opacity:.5; }
+  #stop { background:transparent; color:var(--primary); border:1.5px solid var(--primary); }
+  #stop:disabled { opacity:.4; }
+  #status { color:var(--muted); font-size:14px; }
+  #output { margin:0; min-height:120px; max-height:40vh; overflow:auto; padding:12px; font:14px/1.45 ui-monospace, monospace; white-space:pre-wrap; word-break:break-word; }
+  #output .err { color:var(--err); }
+  button:focus-visible { outline:3px solid var(--primary); outline-offset:2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Code Lab — test page</h1>
+  <p class="lead">Write Python, then press Run. Programs stop after 5 seconds.</p>
+  <div class="card">
+    <div id="editor"></div>
+    <div class="keys" aria-label="Extra keys">
+      <button type="button" data-insert="(">(</button><button type="button" data-insert=")">)</button>
+      <button type="button" data-insert="[">[</button><button type="button" data-insert="]">]</button>
+      <button type="button" data-insert="{">{</button><button type="button" data-insert="}">}</button>
+      <button type="button" data-insert=":">:</button><button type="button" data-insert='"'>"</button>
+      <button type="button" data-insert="'">'</button><button type="button" data-insert="TAB">Tab</button>
+    </div>
+  </div>
+  <div class="bar">
+    <button type="button" id="run" disabled>Run</button>
+    <button type="button" id="stop" disabled>Stop</button>
+    <span id="status" role="status" aria-live="polite"></span>
+  </div>
+  <pre class="card" id="output" aria-label="Output"></pre>
+</main>
+<script type="module" src="dist/app.js"></script>
+</body>
+</html>
